@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Buku - Sistem Perpustakaan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <i class="fas fa-book text-2xl text-blue-600 mr-3"></i>
+                    <span class="text-xl font-bold text-gray-800">Sistem Perpustakaan</span>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="dashboard.html" class="text-gray-600 hover:text-blue-600 font-medium">Dashboard</a>
+                    <a href="buku.html" class="text-gray-600 hover:text-blue-600 font-medium">Daftar Buku</a>
+                    <a href="kategori.html" class="text-gray-600 hover:text-blue-600 font-medium">Kategori</a>
+                    <a href="riwayat.html" class="text-gray-600 hover:text-blue-600 font-medium">Riwayat</a>
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-700 hover:text-blue-600">
+                            <i class="fas fa-user-circle text-xl"></i>
+                            <span>Admin</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-10">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fas fa-user mr-2"></i>Profil</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fas fa-cog mr-2"></i>Pengaturan</a>
+                            <hr class="my-2">
+                            <a href="index.html" class="block px-4 py-2 text-red-600 hover:bg-gray-100"><i class="fas fa-sign-out-alt mr-2"></i>Keluar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t">
+                <a href="dashboard.html" class="block py-2 text-gray-600 hover:text-blue-600">Dashboard</a>
+                <a href="buku.html" class="block py-2 text-gray-600 hover:text-blue-600">Daftar Buku</a>
+                <a href="kategori.html" class="block py-2 text-gray-600 hover:text-blue-600">Kategori</a>
+                <a href="riwayat.html" class="block py-2 text-gray-600 hover:text-blue-600">Riwayat</a>
+                <hr class="my-2">
+                <a href="#" class="block py-2 text-gray-600 hover:text-blue-600"><i class="fas fa-user mr-2"></i>Profil</a>
+                <a href="#" class="block py-2 text-gray-600 hover:text-blue-600"><i class="fas fa-cog mr-2"></i>Pengaturan</a>
+                <a href="index.html" class="block py-2 text-red-600 hover:text-red-800"><i class="fas fa-sign-out-alt mr-2"></i>Keluar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <a href="buku.html" class="inline-flex items-center text-blue-600 hover:text-blue-800 mb-4">
+                <i class="fas fa-arrow-left mr-2"></i>Kembali ke Daftar Buku
+            </a>
+            <h1 class="text-3xl font-bold text-gray-800">Tambah Buku Baru</h1>
+            <p class="text-gray-600">Isi form di bawah untuk menambahkan buku ke koleksi perpustakaan</p>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white rounded-xl shadow p-6 md:p-8">
+            <form id="bookForm">
+                <!-- Book Info -->
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 pb-2 border-b">Informasi Buku</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="bookTitle" class="block text-gray-700 font-medium mb-2">Judul Buku <span class="text-red-500">*</span></label>
+                            <input type="text" id="bookTitle" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Masukkan judul buku" required>
+                        </div>
+                        <div>
+                            <label for="bookAuthor" class="block text-gray-700 font-medium mb-2">Penulis <span class="text-red-500">*</span></label>
+                            <input type="text" id="bookAuthor" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Nama penulis" required>
+                        </div>
+                        <div>
+                            <label for="bookIsbn" class="block text-gray-700 font-medium mb-2">ISBN</label>
+                            <input type="text" id="bookIsbn" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Kode ISBN">
+                        </div>
+                        <div>
+                            <label for="bookYear" class="block text-gray-700 font-medium mb-2">Tahun Terbit <span class="text-red-500">*</span></label>
+                            <input type="number" id="bookYear" min="1900" max="2023" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Tahun terbit" required>
+                        </div>
+                        <div>
+                            <label for="bookPublisher" class="block text-gray-700 font-medium mb-2">Penerbit</label>
+                            <input type="text" id="bookPublisher" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Nama penerbit">
+                        </div>
+                        <div>
+                            <label for="bookCategory" class="block text-gray-700 font-medium mb-2">Kategori <span class="text-red-500">*</span></label>
+                            <select id="bookCategory" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="Teknologi">Teknologi</option>
+                                <option value="Sastra">Sastra</option>
+                                <option value="Sejarah">Sejarah</option>
+                                <option value="Filsafat">Filsafat</option>
+                                <option value="Sains">Sains</option>
+                                <option value="Seni">Seni</option>
+                                <option value="Bisnis">Bisnis</option>
+                                <option value="Kesehatan">Kesehatan</option>
+                                <option value="Pendidikan">Pendidikan</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <label for="bookDescription" class="block text-gray-700 font-medium mb-2">Deskripsi Buku</label>
+                        <textarea id="bookDescription" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Deskripsi singkat tentang buku"></textarea>
+                    </div>
+                </div>
+
+                <!-- Stock Info -->
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 pb-2 border-b">Informasi Stok</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="bookTotal" class="block text-gray-700 font-medium mb-2">Jumlah Total <span class="text-red-500">*</span></label>
+                            <input type="number" id="bookTotal" min="1" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Jumlah total buku" required>
+                            <p class="text-gray-500 text-sm mt-1">Jumlah total eksemplar buku</p>
+                        </div>
+                        <div>
+                            <label for="bookAvailable" class="block text-gray-700 font-medium mb-2">Jumlah Tersedia <span class="text-red-500">*</span></label>
+                            <input type="number" id="bookAvailable" min="0" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Jumlah tersedia" required>
+                            <p class="text-gray-500 text-sm mt-1">Jumlah buku yang tersedia untuk dipinjam</p>
+                        </div>
+                        <div>
+                            <label for="bookLocation" class="block text-gray-700 font-medium mb-2">Lokasi Rak</label>
+                            <input type="text" id="bookLocation" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" placeholder="Contoh: A-12">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cover Upload -->
+                <div class="mb-8">
+                    <h2 class="text-xl font-bold text-gray-800 mb-4 pb-2 border-b">Sampul Buku</h2>
+                    
+                    <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+                        <div class="flex-shrink-0">
+                            <div class="w-48 h-64 border-2 border-dashed border-gray-300 rounded-lg flex flex-col items-center justify-center bg-gray-50">
+                                <i class="fas fa-book text-4xl text-gray-400 mb-3"></i>
+                                <p class="text-gray-500 text-sm text-center px-4">Upload gambar sampul buku</p>
+                            </div>
+                        </div>
+                        <div class="flex-grow">
+                            <div class="mb-4">
+                                <label for="bookCover" class="block text-gray-700 font-medium mb-2">Upload Sampul Buku</label>
+                                <div class="flex items-center">
+                                    <input type="file" id="bookCover" class="hidden" accept="image/*">
+                                    <label for="bookCover" class="cursor-pointer px-4 py-2 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-lg transition">
+                                        <i class="fas fa-upload mr-2"></i>Pilih File
+                                    </label>
+                                    <span class="ml-4 text-gray-500 text-sm">Format: JPG, PNG (max 2MB)</span>
+                                </div>
+                            </div>
+                            <div class="text-gray-600 text-sm">
+                                <p class="mb-2">Tips untuk sampul buku yang baik:</p>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Ukuran gambar disarankan 300x400 piksel</li>
+                                    <li>Gunakan gambar dengan resolusi tinggi</li>
+                                    <li>Pastikan gambar jelas dan tidak buram</li>
+                                    <li>Format JPG atau PNG dengan latar belakang netral</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between pt-6 border-t">
+                    <div class="mb-4 md:mb-0">
+                        <p class="text-gray-600 text-sm"><span class="text-red-500">*</span> Menandakan field wajib diisi</p>
+                    </div>
+                    <div class="flex space-x-4">
+                        <button type="button" onclick="window.location.href='buku.html'" class="px-6 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition">
+                            <i class="fas fa-save mr-2"></i>Simpan Buku
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Preview Card -->
+        <div class="mt-8">
+            <h2 class="text-xl font-bold text-gray-800 mb-4">Pratinjau Buku</h2>
+            <div class="bg-white rounded-xl shadow p-6">
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="flex-shrink-0">
+                        <div class="w-40 h-56 bg-gray-200 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-book text-3xl text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 id="previewTitle" class="text-2xl font-bold text-gray-800 mb-2">Judul Buku</h3>
+                        <p id="previewAuthor" class="text-gray-600 mb-4">Penulis</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span id="previewCategory" class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">Kategori</span>
+                            <span id="previewYear" class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm">Tahun</span>
+                            <span id="previewStock" class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Stok: 0</span>
+                        </div>
+                        <p id="previewDescription" class="text-gray-700">Deskripsi buku akan muncul di sini setelah diisi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-xl text-blue-600 mr-2"></i>
+                        <span class="text-lg font-bold text-gray-800">Sistem Perpustakaan</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mt-1">Mengelola koleksi buku dengan mudah dan efisien</p>
+                </div>
+                <div class="text-gray-600 text-sm">
+                    © 2026 Sistem Perpustakaan. Semua hak dilindungi.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

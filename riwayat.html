@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Peminjaman - Sistem Perpustakaan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <i class="fas fa-book text-2xl text-blue-600 mr-3"></i>
+                    <span class="text-xl font-bold text-gray-800">Sistem Perpustakaan</span>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="dashboard.html" class="text-gray-600 hover:text-blue-600 font-medium">Dashboard</a>
+                    <a href="buku.html" class="text-gray-600 hover:text-blue-600 font-medium">Daftar Buku</a>
+                    <a href="kategori.html" class="text-gray-600 hover:text-blue-600 font-medium">Kategori</a>
+                    <a href="riwayat.html" class="text-blue-600 font-medium border-b-2 border-blue-600 py-1">Riwayat</a>
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-700 hover:text-blue-600">
+                            <i class="fas fa-user-circle text-xl"></i>
+                            <span>Admin</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-10">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fas fa-user mr-2"></i>Profil</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fas fa-cog mr-2"></i>Pengaturan</a>
+                            <hr class="my-2">
+                            <a href="index.html" class="block px-4 py-2 text-red-600 hover:bg-gray-100"><i class="fas fa-sign-out-alt mr-2"></i>Keluar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t">
+                <a href="dashboard.html" class="block py-2 text-gray-600 hover:text-blue-600">Dashboard</a>
+                <a href="buku.html" class="block py-2 text-gray-600 hover:text-blue-600">Daftar Buku</a>
+                <a href="kategori.html" class="block py-2 text-gray-600 hover:text-blue-600">Kategori</a>
+                <a href="riwayat.html" class="block py-2 text-blue-600 font-medium">Riwayat</a>
+                <hr class="my-2">
+                <a href="#" class="block py-2 text-gray-600 hover:text-blue-600"><i class="fas fa-user mr-2"></i>Profil</a>
+                <a href="#" class="block py-2 text-gray-600 hover:text-blue-600"><i class="fas fa-cog mr-2"></i>Pengaturan</a>
+                <a href="index.html" class="block py-2 text-red-600 hover:text-red-800"><i class="fas fa-sign-out-alt mr-2"></i>Keluar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Riwayat Peminjaman</h1>
+            <p class="text-gray-600">Catatan peminjaman dan pengembalian buku</p>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="bg-white rounded-xl shadow p-6 mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-wrap gap-4">
+                    <div>
+                        <label for="filterStatus" class="block text-gray-700 font-medium mb-2">Status</label>
+                        <select id="filterStatus" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="">Semua Status</option>
+                            <option value="dipinjam">Sedang Dipinjam</option>
+                            <option value="dikembalikan">Dikembalikan</option>
+                            <option value="terlambat">Terlambat</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterDate" class="block text-gray-700 font-medium mb-2">Periode</label>
+                        <select id="filterDate" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <option value="all">Semua Waktu</option>
+                            <option value="week">Minggu Ini</option>
+                            <option value="month">Bulan Ini</option>
+                            <option value="3months">3 Bulan Terakhir</option>
+                            <option value="year">Tahun Ini</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterBorrower" class="block text-gray-700 font-medium mb-2">Peminjam</label>
+                        <input type="text" id="filterBorrower" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Nama peminjam">
+                    </div>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <button id="exportBtn" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                        <i class="fas fa-file-export mr-2"></i>Ekspor Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Table -->
+        <div class="bg-white rounded-xl shadow overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID Transaksi</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Buku</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Peminjam</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal Pinjam</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal Kembali</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody" class="bg-white divide-y divide-gray-200">
+                        <!-- Data riwayat akan dimuat di sini oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="px-6 py-4 border-t border-gray-200 flex items-center justify-between">
+                <div class="text-sm text-gray-700">
+                    Menampilkan <span id="historyStartRow">1</span> - <span id="historyEndRow">10</span> dari <span id="totalHistory">50</span> transaksi
+                </div>
+                <div class="flex space-x-2">
+                    <button id="historyPrevPage" class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="historyNextPage" class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-8">
+            <div class="bg-white rounded-xl shadow p-6">
+                <div class="flex items-center">
+                    <div class="p-3 bg-blue-100 rounded-lg mr-4">
+                        <i class="fas fa-exchange-alt text-2xl text-blue-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800" id="totalTransactions">0</h3>
+                        <p class="text-gray-600">Total Transaksi</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6">
+                <div class="flex items-center">
+                    <div class="p-3 bg-green-100 rounded-lg mr-4">
+                        <i class="fas fa-check-circle text-2xl text-green-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800" id="returnedBooks">0</h3>
+                        <p class="text-gray-600">Buku Dikembalikan</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6">
+                <div class="flex items-center">
+                    <div class="p-3 bg-yellow-100 rounded-lg mr-4">
+                        <i class="fas fa-clock text-2xl text-yellow-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800" id="borrowedBooks">0</h3>
+                        <p class="text-gray-600">Buku Dipinjam</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-xl shadow p-6">
+                <div class="flex items-center">
+                    <div class="p-3 bg-red-100 rounded-lg mr-4">
+                        <i class="fas fa-exclamation-triangle text-2xl text-red-600"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800" id="lateReturns">0</h3>
+                        <p class="text-gray-600">Keterlambatan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Returns -->
+        <div class="mt-8 bg-white rounded-xl shadow p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Pengembalian Terbaru</h2>
+            <div class="space-y-4">
+                <div class="flex items-center justify-between p-4 bg-green-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-green-100 rounded-lg mr-4">
+                            <i class="fas fa-book text-green-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-800">Pemrograman JavaScript Modern</h3>
+                            <p class="text-sm text-gray-600">Oleh: Rina Wijaya • Dikembalikan: 15 Nov 2023</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">Baik</span>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-yellow-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-yellow-100 rounded-lg mr-4">
+                            <i class="fas fa-book text-yellow-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-800">Sejarah Indonesia Modern</h3>
+                            <p class="text-sm text-gray-600">Oleh: Ahmad Fauzi • Dikembalikan: 14 Nov 2023</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">Rusak Ringan</span>
+                </div>
+                <div class="flex items-center justify-between p-4 bg-red-50 rounded-lg">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-red-100 rounded-lg mr-4">
+                            <i class="fas fa-book text-red-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-medium text-gray-800">Machine Learning untuk Pemula</h3>
+                            <p class="text-sm text-gray-600">Oleh: Budi Santoso • Dikembalikan: 13 Nov 2023</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">Terlambat 2 hari</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-xl text-blue-600 mr-2"></i>
+                        <span class="text-lg font-bold text-gray-800">Sistem Perpustakaan</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mt-1">Mengelola koleksi buku dengan mudah dan efisien</p>
+                </div>
+                <div class="text-gray-600 text-sm">
+                    © 2026 Sistem Perpustakaan. Semua hak dilindungi.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Detail Transaksi -->
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-lg p-8 max-w-2xl w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Detail Transaksi</h3>
+                <button id="closeDetailModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-2">Informasi Buku</h4>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="font-bold text-gray-800" id="detailBookTitle">Judul Buku</p>
+                        <p class="text-gray-600 text-sm" id="detailBookAuthor">Penulis</p>
+                        <p class="text-gray-600 text-sm" id="detailBookCategory">Kategori</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-2">Informasi Peminjam</h4>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <p class="font-bold text-gray-800" id="detailBorrower">Nama Peminjam</p>
+                        <p class="text-gray-600 text-sm" id="detailBorrowerContact">Kontak</p>
+                        <p class="text-gray-600 text-sm" id="detailBorrowerId">ID Anggota</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-2">Tanggal</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Tanggal Pinjam:</span>
+                            <span class="font-medium" id="detailBorrowDate">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Tanggal Jatuh Tempo:</span>
+                            <span class="font-medium" id="detailDueDate">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Tanggal Kembali:</span>
+                            <span class="font-medium" id="detailReturnDate">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-700 mb-2">Status & Kondisi</h4>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Status:</span>
+                            <span id="detailStatus" class="px-3 py-1 rounded-full text-sm">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Kondisi Buku:</span>
+                            <span id="detailCondition" class="font-medium">-</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-600">Denda:</span>
+                            <span class="font-medium" id="detailFine">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="mb-6">
+                <h4 class="font-medium text-gray-700 mb-2">Catatan</h4>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p id="detailNotes">Tidak ada catatan.</p>
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button id="closeDetail" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

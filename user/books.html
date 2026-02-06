@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koleksi Buku - Perpustakaan Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar User -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <i class="fas fa-book text-2xl text-blue-600 mr-3"></i>
+                    <span class="text-xl font-bold text-gray-800">Perpustakaan Digital</span>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="index.html" class="text-gray-600 hover:text-blue-600 font-medium">Dashboard</a>
+                    <a href="books.html" class="text-blue-600 font-medium border-b-2 border-blue-600 py-1">Koleksi Buku</a>
+                    <a href="my-books.html" class="text-gray-600 hover:text-blue-600 font-medium">Buku Saya</a>
+                    <a href="history.html" class="text-gray-600 hover:text-blue-600 font-medium">Riwayat</a>
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-gray-700 hover:text-blue-600">
+                            <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-blue-600"></i>
+                            </div>
+                            <span>Anggota</span>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 hidden group-hover:block z-10">
+                            <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fas fa-user mr-2"></i>Profil Saya</a>
+                            <a href="my-books.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-100"><i class="fas fa-book mr-2"></i>Buku Saya</a>
+                            <hr class="my-2">
+                            <a href="../index.html" class="block px-4 py-2 text-red-600 hover:bg-gray-100"><i class="fas fa-sign-out-alt mr-2"></i>Keluar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuButton" class="md:hidden text-gray-600">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden py-4 border-t">
+                <a href="index.html" class="block py-2 text-gray-600 hover:text-blue-600">Dashboard</a>
+                <a href="books.html" class="block py-2 text-blue-600 font-medium">Koleksi Buku</a>
+                <a href="my-books.html" class="block py-2 text-gray-600 hover:text-blue-600">Buku Saya</a>
+                <a href="history.html" class="block py-2 text-gray-600 hover:text-blue-600">Riwayat</a>
+                <hr class="my-2">
+                <a href="profile.html" class="block py-2 text-gray-600 hover:text-blue-600"><i class="fas fa-user mr-2"></i>Profil Saya</a>
+                <a href="my-books.html" class="block py-2 text-gray-600 hover:text-blue-600"><i class="fas fa-book mr-2"></i>Buku Saya</a>
+                <a href="../index.html" class="block py-2 text-red-600 hover:text-red-800"><i class="fas fa-sign-out-alt mr-2"></i>Keluar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Koleksi Buku</h1>
+            <p class="text-gray-600">Temukan dan pinjam buku dari koleksi perpustakaan kami</p>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="bg-white rounded-xl shadow p-6 mb-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="w-full md:w-2/3">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                        <input type="text" id="searchBook" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Cari judul, penulis, atau kata kunci...">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/3">
+                    <select id="filterCategory" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Semua Kategori</option>
+                        <option value="Teknologi">Teknologi</option>
+                        <option value="Sastra">Sastra</option>
+                        <option value="Sejarah">Sejarah</option>
+                        <option value="Filsafat">Filsafat</option>
+                        <option value="Sains">Sains</option>
+                        <option value="Seni">Seni</option>
+                        <option value="Bisnis">Bisnis</option>
+                        <option value="Kesehatan">Kesehatan</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Advanced Filters -->
+            <div class="mt-6 pt-6 border-t">
+                <div class="flex flex-wrap gap-4">
+                    <div>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="filterAvailable" class="h-4 w-4 text-blue-600 rounded">
+                            <span class="ml-2 text-gray-700">Hanya Tersedia</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="filterNew" class="h-4 w-4 text-blue-600 rounded">
+                            <span class="ml-2 text-gray-700">Buku Baru</span>
+                        </label>
+                    </div>
+                    <div>
+                        <label class="flex items-center">
+                            <input type="checkbox" id="filterPopular" class="h-4 w-4 text-blue-600 rounded">
+                            <span class="ml-2 text-gray-700">Populer</span>
+                        </label>
+                    </div>
+                    <div class="ml-auto">
+                        <button id="resetFilter" class="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition">
+                            <i class="fas fa-redo mr-2"></i>Reset Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+            <!-- Book Card 1 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-lg transition">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-16 h-20 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-laptop-code text-2xl text-blue-600"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Teknologi</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Pemrograman JavaScript Modern</h3>
+                    <p class="text-gray-600 text-sm mb-4">Alex Chandra</p>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">4.5/5</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Tahun: <span class="font-medium">2022</span></p>
+                            <p class="text-sm text-gray-600">ISBN: <span class="font-medium">978-623-123-456-7</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Stok:</p>
+                            <p class="font-bold text-green-600">3/5 tersedia</p>
+                        </div>
+                    </div>
+                    <button onclick="borrowBook(1)" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition">
+                        <i class="fas fa-handshake mr-2"></i>Pinjam Buku
+                    </button>
+                </div>
+            </div>
+
+            <!-- Book Card 2 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-lg transition">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-16 h-20 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-2xl text-red-600"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-red-100 text-red-800 text-xs rounded-full">Filsafat</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Filsafat Ilmu Pengetahuan</h3>
+                    <p class="text-gray-600 text-sm mb-4">Dr. Siti Aminah</p>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">4.0/5</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Tahun: <span class="font-medium">2019</span></p>
+                            <p class="text-sm text-gray-600">ISBN: <span class="font-medium">978-623-123-459-8</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Stok:</p>
+                            <p class="font-bold text-green-600">2/3 tersedia</p>
+                        </div>
+                    </div>
+                    <button onclick="borrowBook(4)" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition">
+                        <i class="fas fa-handshake mr-2"></i>Pinjam Buku
+                    </button>
+                </div>
+            </div>
+
+            <!-- Book Card 3 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-lg transition">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-16 h-20 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-flask text-2xl text-green-600"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">Sains</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Kimia Dasar untuk Universitas</h3>
+                    <p class="text-gray-600 text-sm mb-4">Dr. Rudi Hartono</p>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">5.0/5</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Tahun: <span class="font-medium">2023</span></p>
+                            <p class="text-sm text-gray-600">ISBN: <span class="font-medium">978-623-123-460-4</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Stok:</p>
+                            <p class="font-bold text-green-600">5/7 tersedia</p>
+                        </div>
+                    </div>
+                    <button onclick="borrowBook(5)" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition">
+                        <i class="fas fa-handshake mr-2"></i>Pinjam Buku
+                    </button>
+                </div>
+            </div>
+
+            <!-- Book Card 4 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-lg transition">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-16 h-20 bg-indigo-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-chart-line text-2xl text-indigo-600"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-800 text-xs rounded-full">Bisnis</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Manajemen Bisnis Digital</h3>
+                    <p class="text-gray-600 text-sm mb-4">Andi Wijaya</p>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">3.5/5</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Tahun: <span class="font-medium">2023</span></p>
+                            <p class="text-sm text-gray-600">ISBN: <span class="font-medium">978-623-123-462-8</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Stok:</p>
+                            <p class="font-bold text-green-600">4/6 tersedia</p>
+                        </div>
+                    </div>
+                    <button onclick="borrowBook(7)" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition">
+                        <i class="fas fa-handshake mr-2"></i>Pinjam Buku
+                    </button>
+                </div>
+            </div>
+
+            <!-- Book Card 5 - Stok Habis -->
+            <div class="bg-white rounded-xl shadow hover:shadow-lg transition">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-16 h-20 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-landmark text-2xl text-yellow-600"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Sejarah</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Sejarah Indonesia Modern</h3>
+                    <p class="text-gray-600 text-sm mb-4">Prof. Dr. Anwar Ibrahim</p>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">4.0/5</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Tahun: <span class="font-medium">2020</span></p>
+                            <p class="text-sm text-gray-600">ISBN: <span class="font-medium">978-623-123-458-1</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Stok:</p>
+                            <p class="font-bold text-red-600">1/5 tersedia</p>
+                        </div>
+                    </div>
+                    <button onclick="borrowBook(3)" class="w-full py-3 bg-gray-400 text-white font-medium rounded-lg transition cursor-not-allowed" disabled>
+                        <i class="fas fa-clock mr-2"></i>Stok Habis
+                    </button>
+                </div>
+            </div>
+
+            <!-- Book Card 6 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-lg transition">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-16 h-20 bg-pink-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-palette text-2xl text-pink-600"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-pink-100 text-pink-800 text-xs rounded-full">Seni</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Seni Rupa Modern Indonesia</h3>
+                    <p class="text-gray-600 text-sm mb-4">Maya Indah</p>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">3.5/5</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Tahun: <span class="font-medium">2022</span></p>
+                            <p class="text-sm text-gray-600">ISBN: <span class="font-medium">978-623-123-461-1</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Stok:</p>
+                            <p class="font-bold text-yellow-600">1/4 tersedia</p>
+                        </div>
+                    </div>
+                    <button onclick="borrowBook(6)" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition">
+                        <i class="fas fa-handshake mr-2"></i>Pinjam Buku
+                    </button>
+                </div>
+            </div>
+
+            <!-- Book Card 7 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-lg transition">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-16 h-20 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-book-open text-2xl text-purple-600"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Sastra</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Laskar Pelangi</h3>
+                    <p class="text-gray-600 text-sm mb-4">Andrea Hirata</p>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">5.0/5</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Tahun: <span class="font-medium">2005</span></p>
+                            <p class="text-sm text-gray-600">ISBN: <span class="font-medium">978-623-123-464-2</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Stok:</p>
+                            <p class="font-bold text-yellow-600">2/8 tersedia</p>
+                        </div>
+                    </div>
+                    <button onclick="borrowBook(9)" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition">
+                        <i class="fas fa-handshake mr-2"></i>Pinjam Buku
+                    </button>
+                </div>
+            </div>
+
+            <!-- Book Card 8 -->
+            <div class="bg-white rounded-xl shadow hover:shadow-lg transition">
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-16 h-20 bg-teal-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-heartbeat text-2xl text-teal-600"></i>
+                        </div>
+                        <span class="px-3 py-1 bg-teal-100 text-teal-800 text-xs rounded-full">Kesehatan</span>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Kesehatan Mental di Era Digital</h3>
+                    <p class="text-gray-600 text-sm mb-4">Dr. Linda Sari</p>
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <span class="text-sm text-gray-500 ml-2">4.0/5</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <p class="text-sm text-gray-600">Tahun: <span class="font-medium">2021</span></p>
+                            <p class="text-sm text-gray-600">ISBN: <span class="font-medium">978-623-123-463-5</span></p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm text-gray-600">Stok:</p>
+                            <p class="font-bold text-red-600">0/4 tersedia</p>
+                        </div>
+                    </div>
+                    <button class="w-full py-3 bg-gray-400 text-white font-medium rounded-lg transition cursor-not-allowed" disabled>
+                        <i class="fas fa-clock mr-2"></i>Stok Habis
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center items-center space-x-2 mb-8">
+            <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">1</button>
+            <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">2</button>
+            <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">3</button>
+            <span class="px-2 text-gray-500">...</span>
+            <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">10</button>
+            <button class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="bg-white rounded-xl shadow p-6">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Statistik Koleksi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">142</div>
+                    <p class="text-gray-600">Total Buku</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-green-600 mb-2">89</div>
+                    <p class="text-gray-600">Buku Tersedia</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-yellow-600 mb-2">24</div>
+                    <p class="text-gray-600">Buku Dipinjam</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold text-red-600 mb-2">7</div>
+                    <p class="text-gray-600">Stok Habis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-book text-xl text-blue-600 mr-2"></i>
+                        <span class="text-lg font-bold text-gray-800">Perpustakaan Digital</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mt-1">Akses buku digital kapan saja, di mana saja</p>
+                </div>
+                <div class="text-gray-600 text-sm">
+                    <p>© 2023 Perpustakaan Digital. Hak Cipta Dilindungi.</p>
+                    <p class="text-xs mt-1">Anggota: MEM-023 • Status: Aktif</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Pinjam Buku -->
+    <div id="borrowModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-lg p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-xl font-bold text-gray-800">Konfirmasi Peminjaman</h3>
+                <button id="closeBorrowModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="mb-6">
+                <p class="text-gray-700">Anda akan meminjam buku:</p>
+                <p class="text-lg font-bold text-gray-800 mt-2" id="borrowBookTitle">Judul Buku</p>
+                <p class="text-gray-600" id="borrowBookAuthor">Penulis</p>
+                <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                    <p class="text-sm text-blue-800">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Masa pinjam: 14 hari<br>
+                        Dapat diperpanjang 1 kali (7 hari)<br>
+                        Denda keterlambatan: Rp 1.000/hari
+                    </p>
+                </div>
+            </div>
+            <div class="mb-6">
+                <label for="borrowDate" class="block text-gray-700 font-medium mb-2">Tanggal Pinjam</label>
+                <input type="date" id="borrowDate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="2023-11-16" readonly>
+            </div>
+            <div class="mb-6">
+                <label for="returnDate" class="block text-gray-700 font-medium mb-2">Tanggal Kembali</label>
+                <input type="date" id="returnDate" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" value="2023-11-30" readonly>
+            </div>
+            <div class="flex justify-end space-x-4">
+                <button type="button" id="cancelBorrow" class="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition">Batal</button>
+                <button type="button" id="confirmBorrow" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">Konfirmasi Pinjam</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
